@@ -1,0 +1,38 @@
+const user = {
+  id: 1,
+  profile: {
+    name: "Opi",
+    address: {
+      city: "Dhaka",
+      zip: "1207"
+    }
+  }
+};
+
+function updateCity(user, newCity) {
+  // Guard: user must be object and path must exist
+  if (
+    typeof user !== "object" ||
+    !user?.profile?.address?.city
+  ) {
+    return user;
+  }
+
+  const newUser = {
+    ...user,
+    profile: {
+      ...user.profile,
+      address: {
+        ...user.profile.address,
+        city: newCity
+      }
+    }
+  };
+
+  return newUser;
+}
+
+const updated = updateCity(user, "Chittagong");
+
+console.log(updated.profile.address.city); // "Chittagong"
+console.log(user.profile.address.city);    // "Dhaka" (unchanged)
